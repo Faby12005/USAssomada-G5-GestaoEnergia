@@ -1,0 +1,962 @@
+/* =========================================================
+   ENERGIA CV - ESTILOS GERAIS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #082b55;
+    --blue: #0865cf;
+    --text: #17243a;
+    --muted: #6d7b8e;
+    --line: #e4eaf1;
+    --bg: #f4f7fb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+/* =========================================================
+   MENU LATERAL
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 205px;
+    background: linear-gradient(180deg, #062d5b, #061f42);
+    color: #fff;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    padding: 3px 8px 24px;
+}
+
+.brand-bolt {
+    font-size: 43px;
+    color: #ffcf32;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.brand strong {
+    display: block;
+    font-size: 17px;
+    letter-spacing: .2px;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    line-height: 1.35;
+    margin-top: 5px;
+    color: #d7e4f5;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 11px;
+    border-radius: 7px;
+    color: #eaf2fc;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.nav-link span {
+    width: 17px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #0871df;
+    color: white;
+}
+
+.nav-separator {
+    height: 1px;
+    background: #315070;
+    margin: 10px 2px;
+}
+
+.logout {
+    margin-top: auto;
+    background: #09274c;
+}
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL E CABEÇALHO
+   ========================================================= */
+
+.main-content {
+    margin-left: 205px;
+    padding: 0 18px 22px;
+    max-width: 1800px;
+}
+
+.topbar {
+    height: 52px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -18px;
+    padding: 0 22px;
+    background: #fff;
+}
+
+.menu-button {
+    border: 0;
+    background: none;
+    font-size: 22px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.avatar {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #d7e5f3;
+    color: var(--navy);
+    font-weight: bold;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #dce5ef;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 0 16px;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    color: #10243f;
+}
+
+.page-heading p,
+.module-title p {
+    margin: 0;
+    color: #68788d;
+    font-size: 12px;
+}
+
+.date-box {
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    font-size: 12px;
+}
+
+/* =========================================================
+   CARTÕES DE INDICADORES
+   ========================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.stat-card {
+    min-height: 86px;
+    border-radius: 9px;
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 8px #18385a12;
+}
+
+.stat-card.blue {
+    background: linear-gradient(110deg, #0872e8, #2788ef);
+}
+
+.stat-card.green {
+    background: linear-gradient(110deg, #119d61, #39b879);
+}
+
+.stat-card.orange {
+    background: linear-gradient(110deg, #f49b17, #ffb32e);
+}
+
+.stat-card.purple {
+    background: linear-gradient(110deg, #7139a9, #8a52bf);
+}
+
+.stat-icon {
+    font-size: 30px;
+    font-weight: bold;
+    opacity: .95;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.stat-card strong small {
+    display: inline;
+    font-size: 11px;
+}
+
+.stat-card div > small {
+    display: block;
+    font-size: 10px;
+    margin-top: 4px;
+    opacity: .9;
+}
+
+/* =========================================================
+   PAINEL DE CONSUMO E NOTIFICAÇÕES
+   ========================================================= */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, .9fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #17365a08;
+    padding: 14px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.panel h2 {
+    font-size: 15px;
+    margin: 0;
+    color: #18283f;
+}
+
+.panel-heading select {
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #fff;
+    color: #40516a;
+    font-size: 11px;
+}
+
+.panel-heading a {
+    font-size: 11px;
+    color: #0868d4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.chart {
+    height: 195px;
+    display: flex;
+    gap: 10px;
+}
+
+.y-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #65748a;
+    font-size: 10px;
+    padding: 3px 0 23px;
+}
+
+.chart-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.grid-lines {
+    position: absolute;
+    inset: 4px 0 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.grid-lines i {
+    height: 1px;
+    background: #e9eef4;
+}
+
+.chart svg {
+    position: absolute;
+    inset: 0 0 25px;
+    width: 100%;
+    height: calc(100% - 25px);
+    overflow: visible;
+}
+
+.months {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #596a80;
+}
+
+.chart-legend {
+    font-size: 10px;
+    text-align: center;
+    margin-top: 7px;
+    color: #53647b;
+}
+
+.chart-legend span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0875e5;
+    margin-right: 5px;
+}
+
+.notifications {
+    padding: 14px 15px;
+}
+
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.notice:last-child {
+    border: 0;
+}
+
+.notice-icon {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.success {
+    background: #16a467;
+}
+
+.warning {
+    background: #f4ae24;
+}
+
+.info {
+    background: #1684e8;
+}
+
+.notice strong {
+    font-size: 11px;
+}
+
+.notice p {
+    margin: 5px 0 0;
+    color: #617086;
+    font-size: 10px;
+}
+
+.notice time {
+    margin-left: auto;
+    white-space: nowrap;
+    color: #66768b;
+    font-size: 9px;
+}
+
+/* =========================================================
+   MÓDULOS E TABELAS
+   ========================================================= */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.module {
+    padding: 13px;
+}
+
+.module-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.module-title > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.module-icon {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    color: #0868cf;
+    background: #eaf3ff;
+    border-radius: 6px;
+    font-size: 17px;
+    flex: 0 0 27px;
+}
+
+.module-title h2 {
+    font-size: 14px;
+    margin: 0 0 4px;
+}
+
+.module-title p {
+    font-size: 10px;
+}
+
+button {
+    border: 0;
+    border-radius: 5px;
+    background: #0864c9;
+    color: #fff;
+    padding: 8px 11px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button:hover {
+    filter: brightness(.94);
+}
+
+.search {
+    border: 1px solid #e4eaf1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    color: #8290a2;
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    background: #f4f7fb;
+    color: #26364d;
+    font-weight: bold;
+    padding: 9px 7px;
+}
+
+td {
+    padding: 9px 7px;
+    border-bottom: 1px solid #edf1f5;
+    color: #40516a;
+}
+
+.actions {
+    color: #0872db;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.actions span {
+    color: #e34550;
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 6px;
+    border-radius: 10px;
+    font-size: 9px;
+}
+
+.paid {
+    background: #ddf5e8;
+    color: #13844e;
+}
+
+.pending {
+    background: #fff0d1;
+    color: #a86a00;
+}
+
+/* =========================================================
+   FORMULÁRIOS E REGISTOS RECENTES
+   ========================================================= */
+
+.form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(135px, .85fr);
+    gap: 12px;
+}
+
+.simple-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.simple-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #34445b;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dce4ed;
+    border-radius: 5px;
+    padding: 8px;
+    font: 11px Arial;
+    color: #46566b;
+    background: #fff;
+}
+
+textarea {
+    height: 51px;
+    resize: vertical;
+}
+
+.simple-form button {
+    width: 100%;
+    margin-top: 1px;
+}
+
+.recent-box {
+    background: #f3f8fd;
+    border: 1px solid #e3edf7;
+    border-radius: 6px;
+    padding: 10px;
+    min-width: 0;
+}
+
+.recent-box h3,
+.backup-card h3,
+.server-info h3,
+.quick-actions h3 {
+    font-size: 11px;
+    margin: 0 0 10px;
+}
+
+.recent-box p {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5edf5;
+    font-size: 9px;
+}
+
+.recent-box p:last-child {
+    border: 0;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+}
+
+.two-col button {
+    grid-column: 1 / -1;
+}
+
+.red-icon {
+    color: #e24a4a;
+    background: #fff0f0;
+}
+
+/* =========================================================
+   BACKUPS, AUDITORIA E ADMINISTRAÇÃO DA BASE DE DADOS
+   ========================================================= */
+
+.backup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.backup-card {
+    background: #f4f8fd;
+    border: 1px solid #e5edf5;
+    border-radius: 7px;
+    padding: 13px;
+}
+
+.backup-card p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #65758b;
+    min-height: 30px;
+}
+
+.secondary {
+    background: #164d91;
+}
+
+.database-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr .7fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.server-info,
+.quick-actions {
+    background: #f4f8fd;
+    border: 1px solid #e5edf5;
+    border-radius: 7px;
+    padding: 12px;
+}
+
+.server-info p {
+    font-size: 10px;
+    color: #65758b;
+    margin: 9px 0;
+}
+
+.online {
+    color: #15995d;
+    font-weight: bold;
+}
+
+.quick-actions button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+}
+
+.green-button {
+    background: #159d62;
+}
+
+.purple-button {
+    background: #7541b5;
+}
+
+.database-illustration {
+    display: grid;
+    place-items: center;
+    position: relative;
+    color: #1673d5;
+    font-size: 65px;
+    text-shadow: 0 5px 0 #c3d9f2;
+}
+
+.database-illustration span {
+    position: absolute;
+    font-size: 30px;
+    right: 2px;
+    bottom: 8px;
+    color: #34445b;
+    text-shadow: none;
+}
+
+.schema-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f4f8fd;
+    border: 1px solid #e5edf5;
+    border-radius: 7px;
+    font-size: 10px;
+}
+
+.schema-list strong {
+    margin-right: 5px;
+    color: #34445b;
+}
+
+.schema-list span {
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #e4effc;
+    color: #155a9d;
+    font-family: Consolas, monospace;
+}
+
+.audit-module {
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    color: #8996a7;
+    font-size: 10px;
+    padding: 22px 0 5px;
+}
+
+/* =========================================================
+   PÁGINA DE LOGIN - FUNDO E CARTÃO MAIOR À DIREITA
+   ========================================================= */
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 35px 4%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(4, 35, 72, 0.10),
+            rgba(4, 35, 72, 0.18)
+        ),
+        url("../assets/economia-energia.jpg") center center / cover no-repeat fixed;
+}
+
+/* Cartão maior, semelhante à primeira imagem de referência */
+.login-card {
+     width: 100%;
+    max-width: 525px;
+    min-height: 600px;
+    padding: 42px 38px;
+    margin-right: 175px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 20, 45, 0.25);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Logótipo Energia CV */
+.login-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    color: #0a315e;
+}
+
+.login-logo span {
+    font-size: 55px;
+    color: #f4b91c;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.login-logo strong {
+    display: block;
+    font-size: 30px;
+}
+
+.login-logo small {
+    display: block;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* Título e descrição do login */
+.login-card h1 {
+    text-align: center;
+    font-size: 29px;
+    color: #10243f;
+    margin: 0 0 8px;
+}
+
+.login-card > p {
+    text-align: center;
+    color: #718096;
+    font-size: 15px;
+    margin: 0 0 32px;
+}
+
+/* Campos do formulário */
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-card form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #34445b;
+}
+
+.login-card input[type="text"],
+.login-card input[type="password"] {
+    width: 100%;
+    height: 58px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #26364d;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-card input[type="text"]:focus,
+.login-card input[type="password"]:focus {
+    border-color: #0755a5;
+    box-shadow: 0 0 0 3px rgba(7, 85, 165, 0.10);
+}
+
+/* Lembrar-me e recuperar palavra-passe */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: normal;
+    color: #34445b;
+}
+
+.login-options input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #0755a5;
+}
+
+.login-options a {
+    color: #0755b5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+/* Botão Entrar */
+.login-card form > button {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #0755a5;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.login-card form > button:hover {
+    background: #063f80;
+}
+
+/* Direitos de autor */
+.copyright {
+    display: block;
+    text-align: center;
+    color: #8b97a6;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
