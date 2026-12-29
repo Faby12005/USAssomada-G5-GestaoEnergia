@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia CV | Consumos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <aside class="sidebar"><a class="brand" href="index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
+                    CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
+        <nav> <a class="nav-link active" href="index.html"><span>⌂</span>Dashboard</a><a class="nav-link"
+                href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
+                href="../contratos/contratos.html">
+                <span>▤</span>Contratos</a><a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
+                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
+                href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
+                href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
+                href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link"
+                href="../ocorrencias/ocorrencias.html"><span>⚑</span>Ocorrências</a><a class="nav-link"
+                href="base-dados.html"><span>▦</span>Administração da BD</a><a class="nav-link"
+                href="utilizadores.html"><span>♟</span>Utilizadores e Permissões</a><a class="nav-link"
+                href="backups.html"><span>▣</span>Backups</a><a class="nav-link"
+                href="auditoria.html"><span>◷</span>Auditoria e Monitorização</a></nav><a class="nav-link logout"
+            href="login.html"><span>⇥</span>Sair</a>
+    </aside>
+    <main class="main-content">
+        <header class="topbar"><button class="menu-button">☰</button>
+            <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
+        </header>
+        <div class="page-heading">
+            <div>
+                <h1>ϟ Gestão de Consumos</h1>
+                <p>Consulte o consumo calculado a partir das leituras</p>
+            </div>
+        </div>
+        <section class="panel">
+            <h2>Histórico de Consumos</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Contador</th>
+                            <th>Leitura Anterior</th>
+                            <th>Leitura Atual</th>
+                            <th>Consumo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Maria Santos</td>
+                            <td>CT-0001</td>
+                            <td>12.320</td>
+                            <td>12.560</td>
+                            <td>240 kWh</td>
+                        </tr>
+                        <tr>
+                            <td>João Pereira</td>
+                            <td>CT-0002</td>
+                            <td>8.450</td>
+                            <td>8.710</td>
+                            <td>260 kWh</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">Consumo (kWh) = Leitura atual − Leitura anterior.</p>
+        </section>
+        <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
+    </main>
+</body>
+
+</html>

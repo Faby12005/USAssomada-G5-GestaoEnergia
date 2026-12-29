@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia CV | Faturação</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <aside class="sidebar"><a class="brand" href="index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
+                    CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
+        <nav> <a class="nav-link active" href="index.html"><span>⌂</span>Dashboard</a><a class="nav-link"
+                href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
+                href="../contratos/contratos.html">
+                <span>▤</span>Contratos</a><a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
+                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
+                href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
+                href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
+                href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link"
+                href="../ocorrencias/ocorrencias.html"><span>⚑</span>Ocorrências</a><a class="nav-link"
+                href="base-dados.html"><span>▦</span>Administração da BD</a><a class="nav-link"
+                href="utilizadores.html"><span>♟</span>Utilizadores e Permissões</a><a class="nav-link"
+                href="backups.html"><span>▣</span>Backups</a><a class="nav-link"
+                href="auditoria.html"><span>◷</span>Auditoria e Monitorização</a></nav><a class="nav-link logout"
+            href="login.html"><span>⇥</span>Sair</a>
+    </aside>
+    <main class="main-content">
+        <header class="topbar"><button class="menu-button">☰</button>
+            <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
+        </header>
+        <div class="page-heading">
+            <div>
+                <h1>▤ Faturação</h1>
+                <p>Emita e consulte faturas</p>
+            </div><button>+ Emitir Fatura</button>
+        </div>
+        <section class="panel"><input class="search" placeholder="Pesquisar fatura ou cliente...">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº Fatura</th>
+                            <th>Cliente</th>
+                            <th>Data Emissão</th>
+                            <th>Valor</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>F2025-0048</td>
+                            <td>Maria Santos</td>
+                            <td>01/12/2025</td>
+                            <td>8.500 CVE</td>
+                            <td>Paga</td>
+                        </tr>
+                        <tr>
+                            <td>F2025-0047</td>
+                            <td>João Pereira</td>
+                            <td>01/11/2025</td>
+                            <td>7.200 CVE</td>
+                            <td>Paga</td>
+                        </tr>
+                        <tr>
+                            <td>F2025-0046</td>
+                            <td>Ana Costa</td>
+                            <td>01/10/2025</td>
+                            <td>6.800 CVE</td>
+                            <td>Pendente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
+    </main>
+</body>
+
+</html>
