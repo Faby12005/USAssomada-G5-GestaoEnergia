@@ -9,13 +9,15 @@
 </head>
 
 <body>
-    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
+    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span
+                class="brand-bolt">ϟ</span><span><strong>Energia
                     CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
         <nav> <a class="nav-link " href="../autenticacao/index.html"><span>⌂</span>Dashboard</a><a class="nav-link"
                 href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
                 href="../contratos/contratos.html">
-                <span>▤</span>Contratos</a><a class="nav-link active" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
-                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
+                <span>▤</span>Contratos</a><a class="nav-link active"
+                href="../contadores/contadores.html"><span>▣</span>Contadores</a><a class="nav-link"
+                href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
                 href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
                 href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
                 href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link"
@@ -27,14 +29,16 @@
             href="login.html"><span>⇥</span>Sair</a>
     </aside>
     <main class="main-content">
-        <header class="topbar"><button class="menu-button">☰</button>
+        <header class="topbar">
             <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
         </header>
         <div class="page-heading">
             <div>
                 <h1>▣ Gestão de Contadores</h1>
                 <p>Associe contadores aos contratos de fornecimento</p>
-            </div><button>+ Novo Contador</button>
+            </div><button type="button" onclick="abrirModalContador()">
+                + Novo Contador
+            </button>
         </div>
         <section class="panel"><input class="search" placeholder="Pesquisar contador ou cliente...">
             <div class="table-wrap">
@@ -76,6 +80,116 @@
         </section>
         <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
     </main>
+
+    <!-- Modal Novo Contador -->
+    <div class="modal-overlay" id="modalContador">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Novo Contador</h2>
+                    <p>Registe e associe um contador a um contrato.</p>
+                </div>
+
+                <button type="button" onclick="fecharModalContador()">
+                    &times;
+                </button>
+            </div>
+
+            <form class="data-form" id="formContador">
+
+                <label>
+                    Número do Contador
+                    <input type="text" placeholder="Ex.: CT-0004" required>
+                </label>
+
+                <label>
+                    Cliente
+                    <select required>
+                        <option value="">Selecione o cliente</option>
+                        <option>Maria Santos</option>
+                        <option>João Pereira</option>
+                        <option>Ana Costa</option>
+                        <option>Carlos Mendes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Número do Contrato
+                    <select required>
+                        <option value="">Selecione o contrato</option>
+                        <option>CTR-2025-001</option>
+                        <option>CTR-2025-002</option>
+                        <option>CTR-2025-003</option>
+                    </select>
+                </label>
+
+                <label>
+                    Localização
+                    <input type="text" placeholder="Ex.: Praia - Palmarejo" required>
+                </label>
+
+                <label>
+                    Tipo de Contador
+                    <select required>
+                        <option value="">Selecione o tipo</option>
+                        <option>Monofásico</option>
+                        <option>Trifásico</option>
+                        <option>Inteligente</option>
+                    </select>
+                </label>
+
+                <label>
+                    Estado
+                    <select required>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                        <option value="Avariado">Avariado</option>
+                        <option value="Em manutenção">Em manutenção</option>
+                    </select>
+                </label>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn-cancelar" onclick="fecharModalContador()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit">
+                        Guardar Contador
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+
+        function abrirModalContador() {
+            document.getElementById("modalContador").classList.add("ativo");
+        }
+
+        function fecharModalContador() {
+            document.getElementById("modalContador").classList.remove("ativo");
+        }
+
+        document.getElementById("formContador").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            alert("Formulário preenchido! A ligação à base de dados será implementada posteriormente.");
+
+            fecharModalContador();
+            this.reset();
+
+        });
+
+    </script>
+
 </body>
 
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -9,34 +10,64 @@
 </head>
 
 <body>
-    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
-                    CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
-        <nav> <a class="nav-link " href="../autenticacao/index.html"><span>⌂</span>Dashboard</a><a class="nav-link"
-                href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link active"
-                href="../contratos/contratos.html">
-                <span>▤</span>Contratos</a><a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
-                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
-                href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
-                href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
-                href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link"
-                href="../ocorrencias/ocorrencias.html"><span>⚑</span>Ocorrências</a><a class="nav-link"
-                href="base-dados.html"><span>▦</span>Administração da BD</a><a class="nav-link"
-                href="utilizadores.html"><span>♟</span>Utilizadores e Permissões</a><a class="nav-link"
-                href="backups.html"><span>▣</span>Backups</a><a class="nav-link"
-                href="auditoria.html"><span>◷</span>Auditoria e Monitorização</a></nav><a class="nav-link logout"
-            href="login.html"><span>⇥</span>Sair</a>
+
+    <aside class="sidebar">
+        <a class="brand" href="../autenticacao/index.html">
+            <span class="brand-bolt">ϟ</span>
+            <span>
+                <strong>Energia CV</strong>
+                <small>Energia para um<br>Cabo Verde melhor</small>
+            </span>
+        </a>
+
+        <nav>
+            <a class="nav-link" href="../autenticacao/index.html"><span>⌂</span>Dashboard</a>
+            <a class="nav-link" href="../clientes/clientes.html"><span>♙</span>Clientes</a>
+            <a class="nav-link active" href="../contratos/contratos.html"><span>▤</span>Contratos</a>
+            <a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a>
+            <a class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a>
+            <a class="nav-link" href="../consumos/consumos.html"><span>ϟ</span>Consumos</a>
+            <a class="nav-link" href="../faturacao/faturacao.html"><span>▤</span>Faturação</a>
+            <a class="nav-link" href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a>
+            <a class="nav-link" href="../ocorrencias/ocorrencias.html"><span>⚑</span>Ocorrências</a>
+            <a class="nav-link" href="base-dados.html"><span>▦</span>Administração da BD</a>
+            <a class="nav-link" href="utilizadores.html"><span>♟</span>Utilizadores e Permissões</a>
+            <a class="nav-link" href="backups.html"><span>▣</span>Backups</a>
+            <a class="nav-link" href="auditoria.html"><span>◷</span>Auditoria e Monitorização</a>
+        </nav>
+
+        <a class="nav-link logout" href="login.html"><span>⇥</span>Sair</a>
     </aside>
+
     <main class="main-content">
-        <header class="topbar"><button class="menu-button">☰</button>
-            <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
+
+        <header class="topbar">
+            <div class="user-area">
+                Bem-vindo(a), <strong>Administrador</strong>
+                <span class="avatar">A</span>
+            </div>
         </header>
+
         <div class="page-heading">
             <div>
                 <h1>▤ Gestão de Contratos</h1>
                 <p>Administre os contratos de fornecimento</p>
-            </div><button>+ Novo Contrato</button>
+            </div>
+
+            <button type="button" onclick="abrirModalContrato()">
+                + Novo Contrato
+            </button>
         </div>
-        <section class="panel"><input class="search" placeholder="Pesquisar contrato...">
+
+        <section class="panel">
+
+            <input
+                class="search"
+                id="pesquisaContrato"
+                type="text"
+                placeholder="Pesquisar contrato..."
+            >
+
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -49,37 +80,323 @@
                             <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody>
+
+                    <tbody id="tabelaContratos">
+
                         <tr>
                             <td>CTR-2025-001</td>
                             <td>Maria Santos</td>
                             <td>Doméstica</td>
                             <td>01/01/2025</td>
                             <td>Ativo</td>
-                            <td>◉　✎</td>
+                            <td>
+                                <button type="button" onclick="visualizarContrato(this)">◉</button>
+                                <button type="button" onclick="editarContrato(this)">✎</button>
+                                <button type="button" onclick="eliminarContrato(this)">🗑</button>
+                            </td>
                         </tr>
+
                         <tr>
                             <td>CTR-2025-002</td>
                             <td>João Pereira</td>
                             <td>Comercial</td>
                             <td>15/02/2025</td>
                             <td>Ativo</td>
-                            <td>◉　✎</td>
+                            <td>
+                                <button type="button" onclick="visualizarContrato(this)">◉</button>
+                                <button type="button" onclick="editarContrato(this)">✎</button>
+                                <button type="button" onclick="eliminarContrato(this)">🗑</button>
+                            </td>
                         </tr>
+
                         <tr>
                             <td>CTR-2025-003</td>
                             <td>Ana Costa</td>
                             <td>Residencial</td>
                             <td>03/03/2025</td>
                             <td>Ativo</td>
-                            <td>◉　✎</td>
+                            <td>
+                                <button type="button" onclick="visualizarContrato(this)">◉</button>
+                                <button type="button" onclick="editarContrato(this)">✎</button>
+                                <button type="button" onclick="eliminarContrato(this)">🗑</button>
+                            </td>
                         </tr>
+
                     </tbody>
                 </table>
             </div>
+
         </section>
+
         <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
+
     </main>
+
+    <div class="modal-overlay" id="modalContrato">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="tituloModalContrato">Novo Contrato</h2>
+                    <p>Preencha os dados do contrato de fornecimento.</p>
+                </div>
+
+                <button type="button" onclick="fecharModalContrato()">
+                    &times;
+                </button>
+            </div>
+
+            <form class="data-form" id="formContrato">
+
+                <label>Número do Contrato
+                    <input
+                        type="text"
+                        id="numeroContrato"
+                        placeholder="Ex.: CTR-2025-004"
+                        required
+                    >
+                </label>
+
+                <label>Cliente
+                    <select id="clienteContrato" required>
+                        <option value="">Selecione o cliente</option>
+                        <option>Maria Santos</option>
+                        <option>João Pereira</option>
+                        <option>Ana Costa</option>
+                        <option>Carlos Mendes</option>
+                    </select>
+                </label>
+
+                <label>Tipo de Tarifa
+                    <select id="tarifaContrato" required>
+                        <option value="">Selecione a tarifa</option>
+                        <option>Doméstica</option>
+                        <option>Residencial</option>
+                        <option>Comercial</option>
+                        <option>Industrial</option>
+                    </select>
+                </label>
+
+                <label>Data de Início
+                    <input type="date" id="dataContrato" required>
+                </label>
+
+                <label>Estado do Contrato
+                    <select id="estadoContrato" required>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Suspenso">Suspenso</option>
+                    </select>
+                </label>
+
+                <label>Observações
+                    <textarea id="observacoesContrato"
+                        placeholder="Observações adicionais sobre o contrato"></textarea>
+                </label>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn-cancelar"
+                        onclick="fecharModalContrato()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="botaoGuardarContrato">
+                        Guardar Contrato
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let contratoEmEdicao = null;
+
+        function abrirModalContrato() {
+
+            contratoEmEdicao = null;
+
+            document.getElementById("tituloModalContrato").textContent = "Novo Contrato";
+            document.getElementById("botaoGuardarContrato").textContent = "Guardar Contrato";
+
+            document.getElementById("formContrato").reset();
+
+            document.getElementById("modalContrato").classList.add("ativo");
+
+        }
+
+        function fecharModalContrato() {
+
+            document.getElementById("modalContrato").classList.remove("ativo");
+
+            contratoEmEdicao = null;
+
+        }
+
+        function visualizarContrato(botao) {
+
+            const linha = botao.closest("tr");
+
+            const numero = linha.cells[0].textContent;
+            const cliente = linha.cells[1].textContent;
+            const tarifa = linha.cells[2].textContent;
+            const data = linha.cells[3].textContent;
+            const estado = linha.cells[4].textContent;
+
+            alert(
+                "DADOS DO CONTRATO\n\n" +
+                "Número: " + numero + "\n" +
+                "Cliente: " + cliente + "\n" +
+                "Tarifa: " + tarifa + "\n" +
+                "Data de início: " + data + "\n" +
+                "Estado: " + estado
+            );
+
+        }
+
+        function editarContrato(botao) {
+
+            contratoEmEdicao = botao.closest("tr");
+
+            document.getElementById("numeroContrato").value =
+                contratoEmEdicao.cells[0].textContent;
+
+            document.getElementById("clienteContrato").value =
+                contratoEmEdicao.cells[1].textContent;
+
+            document.getElementById("tarifaContrato").value =
+                contratoEmEdicao.cells[2].textContent;
+
+            const partesData = contratoEmEdicao.cells[3].textContent.split("/");
+
+            document.getElementById("dataContrato").value =
+                partesData[2] + "-" + partesData[1] + "-" + partesData[0];
+
+            document.getElementById("estadoContrato").value =
+                contratoEmEdicao.cells[4].textContent;
+
+            document.getElementById("tituloModalContrato").textContent = "Editar Contrato";
+
+            document.getElementById("botaoGuardarContrato").textContent =
+                "Guardar Alterações";
+
+            document.getElementById("modalContrato").classList.add("ativo");
+
+        }
+
+        function eliminarContrato(botao) {
+
+            const linha = botao.closest("tr");
+
+            const numero = linha.cells[0].textContent;
+
+            if (confirm("Tem a certeza de que deseja eliminar o contrato " + numero + "?")) {
+
+                linha.remove();
+
+                alert("Contrato eliminado com sucesso!");
+
+            }
+
+        }
+
+        document.getElementById("formContrato").addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const numero = document.getElementById("numeroContrato").value.trim();
+            const cliente = document.getElementById("clienteContrato").value;
+            const tarifa = document.getElementById("tarifaContrato").value;
+            const data = document.getElementById("dataContrato").value;
+            const estado = document.getElementById("estadoContrato").value;
+
+            const observacoes = document.getElementById("observacoesContrato").value;
+
+            const dataFormatada = data.split("-").reverse().join("/");
+
+            const tabela = document.getElementById("tabelaContratos");
+
+            if (contratoEmEdicao) {
+
+                contratoEmEdicao.cells[0].textContent = numero;
+                contratoEmEdicao.cells[1].textContent = cliente;
+                contratoEmEdicao.cells[2].textContent = tarifa;
+                contratoEmEdicao.cells[3].textContent = dataFormatada;
+                contratoEmEdicao.cells[4].textContent = estado;
+
+                alert("Contrato atualizado com sucesso!");
+
+            } else {
+
+                const contratos = tabela.querySelectorAll("tr");
+
+                const numeroExistente = Array.from(contratos).some(linha =>
+                    linha.cells[0].textContent.toLowerCase() === numero.toLowerCase()
+                );
+
+                if (numeroExistente) {
+                    alert("Já existe um contrato com este número.");
+                    return;
+                }
+
+                const novaLinha = tabela.insertRow();
+
+                const celulas = [
+                    numero,
+                    cliente,
+                    tarifa,
+                    dataFormatada,
+                    estado
+                ];
+
+                celulas.forEach(valor => {
+                    novaLinha.insertCell().textContent = valor;
+                });
+
+                const acoes = novaLinha.insertCell();
+
+                acoes.innerHTML = `
+                    <button type="button" onclick="visualizarContrato(this)">◉</button>
+                    <button type="button" onclick="editarContrato(this)">✎</button>
+                    <button type="button" onclick="eliminarContrato(this)">🗑</button>
+                `;
+
+                alert("Novo contrato adicionado com sucesso!");
+
+            }
+
+            fecharModalContrato();
+
+            this.reset();
+
+        });
+
+        document.getElementById("pesquisaContrato").addEventListener("input", function() {
+
+            const pesquisa = this.value.toLowerCase();
+
+            const linhas = document.querySelectorAll("#tabelaContratos tr");
+
+            linhas.forEach(linha => {
+
+                const conteudo = linha.textContent.toLowerCase();
+
+                linha.style.display = conteudo.includes(pesquisa) ? "" : "none";
+
+            });
+
+        });
+
+    </script>
+
 </body>
 
 </html>

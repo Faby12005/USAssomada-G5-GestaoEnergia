@@ -27,14 +27,14 @@
             href="login.html"><span>⇥</span>Sair</a>
     </aside>
     <main class="main-content">
-        <header class="topbar"><button class="menu-button">☰</button>
+        <header class="topbar">
             <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
         </header>
         <div class="page-heading">
             <div>
                 <h1>▣ Gestão de Pagamentos</h1>
                 <p>Registe e consulte os pagamentos</p>
-            </div><button>+ Novo Pagamento</button>
+            </div><button type="button" onclick="abrirModalPagamento()">+ Novo Pagamento</button>
         </div>
         <div class="content-columns">
             <section class="panel">
@@ -77,6 +77,88 @@
         </div>
         <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
     </main>
+
+<!-- Modal: Novo Pagamento -->
+<div class="modal-overlay" id="modalPagamento">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <div>
+                <h2>Novo Pagamento</h2>
+                <p>Preencha os dados para registar um pagamento.</p>
+            </div>
+            <button type="button" onclick="fecharModalPagamento()">&times;</button>
+        </div>
+
+        <form class="data-form" id="formPagamento">
+
+            <label>Número da Fatura
+                <select required>
+                    <option value="">Selecione a fatura...</option>
+                    <option value="F2025-0048">F2025-0048 - Maria Santos</option>
+                    <option value="F2025-0047">F2025-0047 - João Pereira</option>
+                    <option value="F2025-0046">F2025-0046 - Ana Costa</option>
+                </select>
+            </label>
+
+            <label>Valor do Pagamento (CVE)
+                <input type="number" min="1" step="1"
+                    placeholder="Ex.: 8500" required>
+            </label>
+
+            <label>Método de Pagamento
+                <select required>
+                    <option value="">Selecione o método</option>
+                    <option>Vinti4</option>
+                    <option>Transferência Bancária</option>
+                    <option>Dinheiro</option>
+                    <option>Outro</option>
+                </select>
+            </label>
+
+            <label>Data do Pagamento
+                <input type="date" required>
+            </label>
+
+            <label>Referência do Pagamento
+                <input type="text"
+                    placeholder="Ex.: REF-2025-001">
+            </label>
+
+            <label>Observações
+                <textarea placeholder="Observações adicionais..."></textarea>
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancelar"
+                    onclick="fecharModalPagamento()">Cancelar</button>
+
+                <button type="submit">Registar Pagamento</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    function abrirModalPagamento() {
+        document.getElementById("modalPagamento").classList.add("ativo");
+    }
+
+    function fecharModalPagamento() {
+        document.getElementById("modalPagamento").classList.remove("ativo");
+    }
+
+    document.getElementById("formPagamento").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        alert("Dados do pagamento preenchidos! A ligação à base de dados será implementada posteriormente.");
+
+        fecharModalPagamento();
+        this.reset();
+    });
+</script>
+
 </body>
 
 </html>

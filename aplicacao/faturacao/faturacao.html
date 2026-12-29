@@ -9,14 +9,16 @@
 </head>
 
 <body>
-    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
+    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span
+                class="brand-bolt">ϟ</span><span><strong>Energia
                     CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
         <nav> <a class="nav-link " href="../autenticacao/index.html"><span>⌂</span>Dashboard</a><a class="nav-link"
                 href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
                 href="../contratos/contratos.html">
-                <span>▤</span>Contratos</a><a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
-                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
-                href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
+                <span>▤</span>Contratos</a><a class="nav-link"
+                href="../contadores/contadores.html"><span>▣</span>Contadores</a><a class="nav-link"
+                href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
+                href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link active"
                 href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
                 href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link"
                 href="../ocorrencias/ocorrencias.html"><span>⚑</span>Ocorrências</a><a class="nav-link"
@@ -27,14 +29,14 @@
             href="login.html"><span>⇥</span>Sair</a>
     </aside>
     <main class="main-content">
-        <header class="topbar"><button class="menu-button">☰</button>
+        <header class="topbar">
             <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
         </header>
         <div class="page-heading">
             <div>
                 <h1>▤ Faturação</h1>
                 <p>Emita e consulte faturas</p>
-            </div><button>+ Emitir Fatura</button>
+            </div><button type="button" onclick="abrirModalFatura()">+ Emitir Fatura</button>
         </div>
         <section class="panel"><input class="search" placeholder="Pesquisar fatura ou cliente...">
             <div class="table-wrap">
@@ -76,6 +78,87 @@
         </section>
         <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
     </main>
+    <!-- Modal: Emitir Fatura -->
+    <div class="modal-overlay" id="modalFatura">
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Emitir Fatura</h2>
+                    <p>Preencha os dados para emitir uma nova fatura.</p>
+                </div>
+
+                <button type="button" onclick="fecharModalFatura()">&times;</button>
+            </div>
+
+            <form class="data-form" id="formFatura">
+
+                <label>Número da Fatura
+                    <input type="text" placeholder="Ex.: F2025-0049" required>
+                </label>
+
+                <label>Cliente
+                    <select required>
+                        <option value="">Selecione o cliente</option>
+                        <option>Maria Santos</option>
+                        <option>João Pereira</option>
+                        <option>Ana Costa</option>
+                        <option>Carlos Mendes</option>
+                    </select>
+                </label>
+
+                <label>Data de Emissão
+                    <input type="date" required>
+                </label>
+
+                <label>Data de Vencimento
+                    <input type="date" required>
+                </label>
+
+                <label>Valor (CVE)
+                    <input type="number" min="1" step="1" placeholder="Ex.: 8500" required>
+                </label>
+
+                <label>Estado da Fatura
+                    <select required>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Paga">Paga</option>
+                        <option value="Atrasada">Atrasada</option>
+                    </select>
+                </label>
+
+                <label>Descrição
+                    <textarea placeholder="Descrição do consumo ou serviço faturado"></textarea>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancelar" onclick="fecharModalFatura()">Cancelar</button>
+
+                    <button type="submit">Emitir Fatura</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function abrirModalFatura() {
+            document.getElementById("modalFatura").classList.add("ativo");
+        }
+
+        function fecharModalFatura() {
+            document.getElementById("modalFatura").classList.remove("ativo");
+        }
+
+        document.getElementById("formFatura").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            alert("Dados da fatura preenchidos! A ligação à base de dados será implementada posteriormente.");
+
+            fecharModalFatura();
+            this.reset();
+        });
+    </script>
 </body>
 
 </html>

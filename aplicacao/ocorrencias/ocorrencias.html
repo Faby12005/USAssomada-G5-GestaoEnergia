@@ -9,13 +9,15 @@
 </head>
 
 <body>
-    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
+    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span
+                class="brand-bolt">ϟ</span><span><strong>Energia
                     CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
         <nav> <a class="nav-link " href="../autenticacao/index.html"><span>⌂</span>Dashboard</a><a class="nav-link"
                 href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
                 href="../contratos/contratos.html">
-                <span>▤</span>Contratos</a><a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
-                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
+                <span>▤</span>Contratos</a><a class="nav-link"
+                href="../contadores/contadores.html"><span>▣</span>Contadores</a><a class="nav-link"
+                href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
                 href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
                 href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
                 href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link active"
@@ -27,14 +29,14 @@
             href="login.html"><span>⇥</span>Sair</a>
     </aside>
     <main class="main-content">
-        <header class="topbar"><button class="menu-button">☰</button>
+        <header class="topbar">
             <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
         </header>
         <div class="page-heading">
             <div>
                 <h1>⚑ Gestão de Ocorrências</h1>
                 <p>Registe problemas e reclamações</p>
-            </div><button>+ Nova Ocorrência</button>
+            </div><button type="button" onclick="abrirModalOcorrencia()">+ Nova Ocorrência</button>
         </div>
         <div class="content-columns">
             <section class="panel">
@@ -79,6 +81,103 @@
         </div>
         <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
     </main>
+
+    <!-- Modal: Nova Ocorrência -->
+    <div class="modal-overlay" id="modalOcorrencia">
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Nova Ocorrência</h2>
+                    <p>Preencha os dados para registar um problema ou reclamação.</p>
+                </div>
+                <button type="button" onclick="fecharModalOcorrencia()">&times;</button>
+            </div>
+
+            <form class="data-form" id="formOcorrencia">
+
+                <label>Cliente
+                    <select required>
+                        <option value="">Selecione o cliente</option>
+                        <option>Maria Santos</option>
+                        <option>João Pereira</option>
+                        <option>Ana Costa</option>
+                        <option>Carlos Mendes</option>
+                    </select>
+                </label>
+
+                <label>Tipo de Ocorrência
+                    <select required>
+                        <option value="">Selecione o tipo</option>
+                        <option>Falta de Energia</option>
+                        <option>Problema no Contador</option>
+                        <option>Falha na Rede Elétrica</option>
+                        <option>Variação de Tensão</option>
+                        <option>Fatura Incorreta</option>
+                        <option>Reclamação</option>
+                        <option>Outro</option>
+                    </select>
+                </label>
+
+                <label>Localização
+                    <input type="text" placeholder="Ex.: Praia - Palmarejo" required>
+                </label>
+
+                <label>Data da Ocorrência
+                    <input type="date" required>
+                </label>
+
+                <label>Prioridade
+                    <select required>
+                        <option value="">Selecione a prioridade</option>
+                        <option>Baixa</option>
+                        <option>Média</option>
+                        <option>Alta</option>
+                        <option>Urgente</option>
+                    </select>
+                </label>
+
+                <label>Descrição do Problema
+                    <textarea rows="4" placeholder="Descreva detalhadamente o problema..." required></textarea>
+                </label>
+
+                <label>Estado da Ocorrência
+                    <select required>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em análise">Em análise</option>
+                        <option value="Resolvida">Resolvida</option>
+                    </select>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancelar" onclick="fecharModalOcorrencia()">Cancelar</button>
+
+                    <button type="submit">Registar Ocorrência</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function abrirModalOcorrencia() {
+            document.getElementById("modalOcorrencia").classList.add("ativo");
+        }
+
+        function fecharModalOcorrencia() {
+            document.getElementById("modalOcorrencia").classList.remove("ativo");
+        }
+
+        document.getElementById("formOcorrencia").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            alert("Ocorrência preenchida com sucesso! A ligação à base de dados será implementada posteriormente.");
+
+            fecharModalOcorrencia();
+            this.reset();
+        });
+    </script>
+
 </body>
 
 </html>

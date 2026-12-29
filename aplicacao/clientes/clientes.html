@@ -9,13 +9,15 @@
 </head>
 
 <body>
-    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span class="brand-bolt">ϟ</span><span><strong>Energia
+    <aside class="sidebar"><a class="brand" href="../autenticacao/index.html"><span
+                class="brand-bolt">ϟ</span><span><strong>Energia
                     CV</strong><small>Energia para um<br>Cabo Verde melhor</small></span></a>
-        <nav> <a class="nav-link " href="../autenticacao/index.html"><span>⌂</span>Dashboard</a><a class="nav-link active"
-                href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
+        <nav> <a class="nav-link " href="../autenticacao/index.html"><span>⌂</span>Dashboard</a><a
+                class="nav-link active" href="../clientes/clientes.html"><span>♙</span>Clientes</a><a class="nav-link"
                 href="../contratos/contratos.html">
-                <span>▤</span>Contratos</a><a class="nav-link" href="../contadores/contadores.html"><span>▣</span>Contadores</a><a
-                class="nav-link" href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
+                <span>▤</span>Contratos</a><a class="nav-link"
+                href="../contadores/contadores.html"><span>▣</span>Contadores</a><a class="nav-link"
+                href="../leituras/leituras.html"><span>▧</span>Leituras</a><a class="nav-link"
                 href="../consumos/consumos.html"><span>ϟ</span>Consumos</a><a class="nav-link"
                 href="../faturacao/faturacao.html"><span>▤</span>Faturação</a><a class="nav-link"
                 href="../pagamentos/pagamentos.html"><span>▣</span>Pagamentos</a><a class="nav-link"
@@ -27,14 +29,16 @@
             href="login.html"><span>⇥</span>Sair</a>
     </aside>
     <main class="main-content">
-        <header class="topbar"><button class="menu-button">☰</button>
+        <header class="topbar">
             <div class="user-area">Bem-vindo(a), <strong>Administrador</strong><span class="avatar">A</span></div>
         </header>
         <div class="page-heading">
             <div>
                 <h1>♙ Gestão de Clientes</h1>
                 <p>Registe, consulte e gerencie os clientes</p>
-            </div><button>+ Novo Cliente</button>
+            </div><button type="button" onclick="abrirModalCliente()">
+                + Novo Cliente
+            </button>
         </div>
         <section class="panel"><input class="search" placeholder="Pesquisar cliente...">
             <div class="table-wrap">
@@ -48,41 +52,250 @@
                             <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody>
+
+                    <tbody id="tabelaClientes">
                         <tr>
                             <td>1</td>
                             <td>Maria Santos</td>
                             <td>9912345</td>
                             <td>maria@email.cv</td>
-                            <td>◉　✎　🗑</td>
+                            <td>
+                                <button type="button" onclick="visualizarCliente(this)">◉</button>
+                                <button type="button" onclick="editarCliente(this)">✎</button>
+                                <button type="button" onclick="eliminarCliente(this)">🗑</button>
+                            </td>
                         </tr>
+
                         <tr>
                             <td>2</td>
                             <td>João Pereira</td>
                             <td>9923456</td>
                             <td>joao@email.cv</td>
-                            <td>◉　✎　🗑</td>
+                            <td>
+                                <button type="button" onclick="visualizarCliente(this)">◉</button>
+                                <button type="button" onclick="editarCliente(this)">✎</button>
+                                <button type="button" onclick="eliminarCliente(this)">🗑</button>
+                            </td>
                         </tr>
+
                         <tr>
                             <td>3</td>
                             <td>Ana Costa</td>
                             <td>9934567</td>
                             <td>ana@email.cv</td>
-                            <td>◉　✎　🗑</td>
+                            <td>
+                                <button type="button" onclick="visualizarCliente(this)">◉</button>
+                                <button type="button" onclick="editarCliente(this)">✎</button>
+                                <button type="button" onclick="eliminarCliente(this)">🗑</button>
+                            </td>
                         </tr>
+
                         <tr>
                             <td>4</td>
                             <td>Carlos Mendes</td>
                             <td>9945678</td>
                             <td>carlos@email.cv</td>
-                            <td>◉　✎　🗑</td>
+                            <td>
+                                <button type="button" onclick="visualizarCliente(this)">◉</button>
+                                <button type="button" onclick="editarCliente(this)">✎</button>
+                                <button type="button" onclick="eliminarCliente(this)">🗑</button>
+                            </td>
                         </tr>
                     </tbody>
+
                 </table>
             </div>
         </section>
         <footer>© 2025 Energia CV. Todos os direitos reservados.</footer>
     </main>
+    <!-- Modal Novo Cliente -->
+    <div class="modal-overlay" id="modalCliente">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="tituloModalCliente">Novo Cliente</h2>
+                    <p>Preencha os dados para registar um cliente.</p>
+                </div>
+
+                <button type="button" onclick="fecharModalCliente()">
+                    &times;
+                </button>
+            </div>
+
+            <form class="data-form" id="formCliente">
+
+                <label>
+                    Nome completo
+                    <input type="text" placeholder="Nome do cliente" required>
+                </label>
+
+                <label>
+                    Telefone
+                    <input type="tel" placeholder="Ex.: 9912345" required>
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" placeholder="cliente@email.cv" required>
+                </label>
+
+                <label>
+                    Endereço
+                    <input type="text" placeholder="Localidade / Residência" required>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancelar" onclick="fecharModalCliente()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="botaoGuardarCliente">
+    Guardar Cliente
+</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+       
+let clienteEmEdicao = null;
+
+// Abrir formulário para novo cliente
+function abrirModalCliente() {
+    clienteEmEdicao = null;
+
+    document.getElementById("tituloModalCliente").textContent = "Novo Cliente";
+    document.getElementById("botaoGuardarCliente").textContent = "Guardar Cliente";
+
+    document.getElementById("formCliente").reset();
+
+    document.getElementById("modalCliente").classList.add("ativo");
+}
+
+// Fechar formulário
+function fecharModalCliente() {
+    document.getElementById("modalCliente").classList.remove("ativo");
+    clienteEmEdicao = null;
+}
+
+// Visualizar cliente
+function visualizarCliente(botao) {
+    const linha = botao.closest("tr");
+
+    const id = linha.cells[0].textContent;
+    const nome = linha.cells[1].textContent;
+    const telefone = linha.cells[2].textContent;
+    const email = linha.cells[3].textContent;
+
+    alert(
+        "DADOS DO CLIENTE\n\n" +
+        "ID: " + id + "\n" +
+        "Nome: " + nome + "\n" +
+        "Telefone: " + telefone + "\n" +
+        "Email: " + email
+    );
+}
+
+// Editar cliente
+function editarCliente(botao) {
+    clienteEmEdicao = botao.closest("tr");
+
+    const nome = clienteEmEdicao.cells[1].textContent;
+    const telefone = clienteEmEdicao.cells[2].textContent;
+    const email = clienteEmEdicao.cells[3].textContent;
+
+    const campos = document.querySelectorAll("#formCliente input");
+
+    campos[0].value = nome;
+    campos[1].value = telefone;
+    campos[2].value = email;
+
+    document.getElementById("tituloModalCliente").textContent = "Editar Cliente";
+    document.getElementById("botaoGuardarCliente").textContent = "Guardar Alterações";
+
+    document.getElementById("modalCliente").classList.add("ativo");
+}
+
+// Eliminar cliente
+function eliminarCliente(botao) {
+    const linha = botao.closest("tr");
+    const nome = linha.cells[1].textContent;
+
+    if (confirm("Tem a certeza de que deseja eliminar o cliente " + nome + "?")) {
+        linha.remove();
+
+        atualizarIds();
+
+        alert("Cliente eliminado com sucesso!");
+    }
+}
+
+// Atualizar numeração dos clientes
+function atualizarIds() {
+    const linhas = document.querySelectorAll("#tabelaClientes tr");
+
+    linhas.forEach((linha, indice) => {
+        linha.cells[0].textContent = indice + 1;
+    });
+}
+
+// Guardar novo cliente ou alterações
+document.getElementById("formCliente").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const campos = this.querySelectorAll("input");
+
+    const nome = campos[0].value.trim();
+    const telefone = campos[1].value.trim();
+    const email = campos[2].value.trim();
+
+    const tabela = document.getElementById("tabelaClientes");
+
+    if (clienteEmEdicao) {
+
+        // Atualizar cliente existente
+        clienteEmEdicao.cells[1].textContent = nome;
+        clienteEmEdicao.cells[2].textContent = telefone;
+        clienteEmEdicao.cells[3].textContent = email;
+
+        alert("Dados do cliente atualizados com sucesso!");
+
+    } else {
+
+        // Criar nova linha
+        const novaLinha = tabela.insertRow();
+
+        const id = tabela.rows.length;
+
+        novaLinha.innerHTML = `
+            <td>${id}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+                <button type="button" onclick="visualizarCliente(this)">◉</button>
+                <button type="button" onclick="editarCliente(this)">✎</button>
+                <button type="button" onclick="eliminarCliente(this)">🗑</button>
+            </td>
+        `;
+
+        novaLinha.cells[1].textContent = nome;
+        novaLinha.cells[2].textContent = telefone;
+        novaLinha.cells[3].textContent = email;
+
+        alert("Novo cliente adicionado com sucesso!");
+    }
+
+    fecharModalCliente();
+    this.reset();
+});
+
+    </script>
 </body>
 
 </html>

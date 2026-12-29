@@ -1,24 +1,29 @@
+
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
     background: #f4f7fb;
     color: #17243a;
-    font: 14px Arial, sans-serif
+    font: 14px Arial, sans-serif;
 }
+
+/* SIDEBAR */
 
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
     width: 205px;
+    height: 100vh;
     background: linear-gradient(180deg, #062d5b, #061f42);
     color: white;
     padding: 18px 12px;
     display: flex;
     flex-direction: column;
-    overflow-y: auto
+    overflow-y: auto;
+    z-index: 1000;
 }
 
 .brand {
@@ -27,18 +32,18 @@ body {
     gap: 12px;
     color: white;
     text-decoration: none;
-    padding: 3px 8px 24px
+    padding: 3px 8px 24px;
 }
 
 .brand-bolt {
     font-size: 43px;
     color: #ffcf32;
-    font-weight: bold
+    font-weight: bold;
 }
 
 .brand strong {
     display: block;
-    font-size: 17px
+    font-size: 17px;
 }
 
 .brand small {
@@ -46,13 +51,13 @@ body {
     font-size: 10px;
     line-height: 1.4;
     margin-top: 5px;
-    color: #d7e4f5
+    color: #d7e4f5;
 }
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 4px
+    gap: 4px;
 }
 
 .nav-link {
@@ -63,31 +68,59 @@ body {
     border-radius: 7px;
     color: #eaf2fc;
     text-decoration: none;
-    font-size: 12px
+    font-size: 12px;
 }
 
 .nav-link span {
     width: 17px;
     text-align: center;
-    font-size: 16px
+    font-size: 16px;
 }
 
 .nav-link:hover,
 .nav-link.active {
     background: #0871df;
-    color: white
+    color: white;
 }
 
 .logout {
     margin-top: auto;
-    background: #09274c
+    background: #09274c;
 }
+
+/* CONTEÚDO PRINCIPAL */
 
 .main-content {
     margin-left: 205px;
     padding: 0 22px 25px;
-    max-width: 1800px
+    max-width: 1800px;
 }
+
+/* MENU HAMBURGUER */
+
+.menu-button {
+    border: 0;
+    background: none;
+    color: #082b55;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px 8px;
+    transition: color 0.2s ease;
+}
+
+.menu-button:hover {
+    color: #0871df;
+}
+
+body.sidebar-fechado .sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-fechado .main-content {
+    margin-left: 0;
+}
+
+/* BARRA SUPERIOR */
 
 .topbar {
     height: 54px;
@@ -97,57 +130,60 @@ body {
     justify-content: space-between;
     margin: 0 -22px 10px;
     padding: 0 25px;
-    background: white
+    background: white;
 }
 
-.menu-button {
-    border: 0;
-    background: none;
-    color: #082b55;
-    font-size: 22px
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
 }
 
 .user-area {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 12px
+    gap: 12px;
 }
 
 .avatar {
-    width: 30px;
-    height: 30px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: #d7e5f3;
-    color: #082b55;
-    font-weight: bold
+    background: #0871df;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
 }
+
+/* TÍTULOS */
 
 .page-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    padding: 18px 0
+    padding: 18px 0;
 }
 
 h1 {
     font-size: 23px;
     margin: 0 0 6px;
-    color: #10243f
+    color: #10243f;
 }
 
 h2 {
     font-size: 16px;
-    margin: 0 0 14px
+    margin: 0 0 14px;
 }
 
 .page-heading p {
     margin: 0;
     color: #6d7b8e;
-    font-size: 12px
+    font-size: 12px;
 }
 
 .date-box {
@@ -155,8 +191,10 @@ h2 {
     background: white;
     border: 1px solid #e4eaf1;
     border-radius: 7px;
-    font-size: 12px
+    font-size: 12px;
 }
+
+/* BOTÕES */
 
 button {
     border: 0;
@@ -166,8 +204,10 @@ button {
     padding: 10px 14px;
     font-size: 11px;
     font-weight: bold;
-    cursor: pointer
+    cursor: pointer;
 }
+
+/* PAINÉIS */
 
 .panel {
     background: white;
@@ -175,14 +215,16 @@ button {
     border-radius: 9px;
     padding: 18px;
     margin-bottom: 15px;
-    box-shadow: 0 2px 8px #17365a08
+    box-shadow: 0 2px 8px #17365a08;
 }
+
+/* CARTÕES DO DASHBOARD */
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 13px;
-    margin-bottom: 15px
+    margin-bottom: 15px;
 }
 
 .stat-card {
@@ -192,54 +234,63 @@ button {
     padding: 16px;
     display: flex;
     align-items: center;
-    gap: 14px
+    gap: 14px;
 }
 
-.stat-card>span {
-    font-size: 30px
+.stat-card > span {
+    font-size: 30px;
 }
 
 .stat-card small {
     display: block;
     font-size: 11px;
-    margin-bottom: 5px
+    margin-bottom: 5px;
 }
 
 .stat-card strong {
     display: block;
     font-size: 20px;
-    margin-bottom: 4px
+    margin-bottom: 4px;
 }
 
 .blue {
-    background: linear-gradient(110deg, #0872e8, #2788ef)
+    background: linear-gradient(110deg, #0872e8, #2788ef);
 }
 
 .green {
-    background: linear-gradient(110deg, #119d61, #39b879)
+    background: linear-gradient(110deg, #119d61, #39b879);
 }
 
 .orange {
-    background: linear-gradient(110deg, #f49b17, #ffb32e)
+    background: linear-gradient(110deg, #f49b17, #ffb32e);
 }
 
 .purple {
-    background: linear-gradient(110deg, #7139a9, #8a52bf)
+    background: linear-gradient(110deg, #7139a9, #8a52bf);
 }
+
+/* COLUNAS DE CONTEÚDO */
 
 .content-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
-    align-items: start
+    align-items: start;
 }
+
+/* GRÁFICO */
 
 .chart-placeholder {
     height: 220px;
-    background: repeating-linear-gradient(to bottom, white 0, white 43px, #e9eef4 44px);
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0,
+        white 43px,
+        #e9eef4 44px
+    );
     border-left: 1px solid #dce5ef;
     border-bottom: 1px solid #dce5ef;
-    position: relative
+    position: relative;
 }
 
 .chart-line {
@@ -250,19 +301,21 @@ button {
     height: 50%;
     border-top: 4px solid #0875e5;
     transform: skewY(-10deg);
-    border-radius: 50%
+    border-radius: 50%;
 }
 
 .hint {
     font-size: 11px;
-    color: #718096
+    color: #718096;
 }
+
+/* ACESSOS RÁPIDOS */
 
 .quick-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
-    margin-top: 15px
+    margin-top: 15px;
 }
 
 .quick-grid a {
@@ -274,50 +327,61 @@ button {
     color: #0868cf;
     display: flex;
     flex-direction: column;
-    gap: 9px
+    gap: 9px;
+}
+
+.quick-grid a:hover {
+    border-color: #0871df;
+    transform: translateY(-2px);
 }
 
 .quick-grid b {
     font-size: 13px;
-    color: #17243a
+    color: #17243a;
 }
+
+/* PESQUISA */
 
 .search {
     width: 100%;
     padding: 11px;
     margin-bottom: 14px;
     border: 1px solid #dce4ed;
-    border-radius: 6px
+    border-radius: 6px;
 }
+
+/* TABELAS */
 
 table {
     border-collapse: collapse;
     width: 100%;
     font-size: 12px;
-    white-space: nowrap
+    white-space: nowrap;
 }
 
 th {
     text-align: left;
     background: #f4f7fb;
     color: #26364d;
-    padding: 12px 10px
+    padding: 12px 10px;
 }
 
 td {
     padding: 12px 10px;
     border-bottom: 1px solid #edf1f5;
-    color: #40516a
+    color: #40516a;
 }
 
 .table-wrap {
-    overflow-x: auto
+    overflow-x: auto;
 }
+
+/* FORMULÁRIOS */
 
 .data-form {
     display: flex;
     flex-direction: column;
-    gap: 14px
+    gap: 14px;
 }
 
 .data-form label {
@@ -326,7 +390,7 @@ td {
     gap: 7px;
     font-size: 12px;
     font-weight: bold;
-    color: #34445b
+    color: #34445b;
 }
 
 input,
@@ -338,42 +402,46 @@ textarea {
     border-radius: 6px;
     font: 12px Arial;
     color: #46566b;
-    background: white
+    background: white;
 }
 
 textarea {
-    height: 90px
+    height: 90px;
 }
 
 .data-form button {
-    align-self: flex-start
+    align-self: flex-start;
 }
 
+/* ESTADOS E AÇÕES */
+
 .online {
-    color: #15995d
+    color: #15995d;
 }
 
 .admin-actions {
     display: grid;
-    gap: 10px
+    gap: 10px;
 }
 
 .green-button {
-    background: #159d62
+    background: #159d62;
 }
 
 .purple-button {
-    background: #7541b5
+    background: #7541b5;
 }
 
 .secondary {
-    background: #164d91
+    background: #164d91;
 }
+
+/* ESQUEMA DA BASE DE DADOS */
 
 .schema-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px
+    gap: 9px;
 }
 
 .schema-list span {
@@ -381,12 +449,68 @@ textarea {
     border-radius: 6px;
     background: #e4effc;
     color: #155a9d;
-    font: 12px Consolas, monospace
+    font: 12px Consolas, monospace;
 }
+
+/* MODAIS */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 20, 45, 0.55);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.ativo {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 460px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0 0 6px;
+}
+
+.modal-header p {
+    color: #718096;
+    font-size: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-cancelar {
+    background: #e8edf3;
+    color: #34445b;
+}
+
+/* RODAPÉ */
 
 footer {
     text-align: center;
     color: #8996a7;
     font-size: 10px;
-    padding: 22px 0 5px
+    padding: 22px 0 5px;
 }
